@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: App version label
+        description: App version label (use a valid SemVer, e.g. 0.0.0-canary)
         required: true
-        default: canary
+        default: 0.0.0-canary
         type: string
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
   ios:
     uses: ./.github/workflows/build-ios.yml
     with:
-      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || 'canary' }}
+      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '0.0.0-canary' }}
       build_number: ${{ fromJSON(github.run_number) }}
       source_sha: ${{ github.sha }}
       action_run_id: ${{ github.run_id }}
